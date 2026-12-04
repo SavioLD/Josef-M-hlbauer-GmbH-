@@ -82,10 +82,18 @@ unverändert in `bilder/website/`, daneben die Zuschnitte für die Seite:
 
 | Datei | Quelle | verwendet für |
 |-------|--------|---------------|
-| `hero.jpg` (1450 × 800) | `website/aquise_1106-1.jpg`, **gespiegelt** (Monteur rechts, Verlauf links unter der Textfläche) | Hero allgemein + `?stelle=kundendienstmonteur` |
-| `hero-elektriker.jpg` (1536 × 572) | `website/home_header_0404-2.jpg` (Wärmepumpe, Hero der Website) | Hero `?stelle=elektriker` |
+| `hero.jpg` (1450 × 800) / `hero@2x.webp` (2900 × 1600) | `website/aquise_1106-1.jpg`, **gespiegelt** (Monteur rechts, Verlauf links unter der Textfläche) | Hero allgemein + `?stelle=kundendienstmonteur` |
+| `hero-elektriker.jpg` (1536 × 572) / `hero-elektriker@2x.webp` (3072 × 1144) | `website/home_header_0404-2.jpg` (Wärmepumpe, Hero der Website) | Hero `?stelle=elektriker` |
 | – | `website/Kontakt_Pop_Up.jpg` (derselbe Monteur ohne Verlauf) | Reserve für Creatives |
 | `Muehlbauer_Logo_376x116.png` | Original-Logo | Topbar, Hero, Footer |
+
+Die Website-Originale sind niedrig aufgelöst (max. 2000 × 800, der Fotoanteil
+des Monteur-Bilds nur ca. 850 px breit) und wirkten auf Retina-Bildschirmen
+weich. Deshalb gibt es je Hero eine **doppelt aufgelöste `@2x.webp`**: mit dem
+Super-Resolution-Netz EDSR (×2, OpenCV `dnn_superres`) hochgerechnet, leicht
+nachgeschärft, als WebP gespeichert (~230 bzw. ~115 KB). Die Seite lädt sie bei
+`devicePixelRatio > 1,3` oder Fensterbreite > 1500 px, sonst das normale JPG;
+klappt die WebP nicht, fällt sie automatisch auf das JPG zurück.
 
 Die übrigen Website-Fotos sind nur 550 px breit oder haben die farbigen
 Overlays der Website fest eingebrannt – für einen Hero ungeeignet.
