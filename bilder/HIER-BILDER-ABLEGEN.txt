@@ -3,13 +3,13 @@ Hier das Bildmaterial ablegen.
 Bereits vorhanden:
 - Muehlbauer_Logo_376x116.png  – Original-Logo (weiß) von wärmepumpen-profi.de, unverändert
 - website/                     – Original-Fotos von wärmepumpen-profi.de, unverändert
-- hero.jpg                     – Zuschnitt (gespiegelt) aus website/aquise_1106-1.jpg
-- hero-elektriker.jpg          – aus website/home_header_0404-2.jpg (Wärmepumpe)
+- karte-waermepumpe.jpg/@2x    – Ausschnitt aus website/home_header_0404-2.jpg (Wärmepumpe)
+- karte-gasheizung.jpg/@2x     – aus website/oelheizungen_quer.jpg (Wandgerät)
 
-Die Karriereseite lädt automatisch:
-- hero.jpg                     – allgemein + ?stelle=kundendienstmonteur
-- hero-elektriker.jpg          – bei ?stelle=elektriker
-(Zuordnung in index.html unter HERO_IMG)
+Die Bildkarte im Hero lädt automatisch:
+- karte-waermepumpe            – allgemein + ?stelle=elektriker
+- karte-gasheizung             – bei ?stelle=kundendienstmonteur
+(Zuordnung und Bildausschnitt in index.html unter HERO_IMG)
 
 Eigene Fotos vom Kunden (Team, Fahrzeuge, Baustelle) einfach hier ablegen –
-beliebige Dateinamen. Querformat, mind. ~1600 px breit.
+beliebige Dateinamen, mind. ~1600 px breit – und in HERO_IMG eintragen.

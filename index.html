@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Maven+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
 <!-- Structured Data: JobPosting – wird aus der JOBS-Config am Seitenende erzeugt -->
 
@@ -32,182 +32,206 @@
    Alle Marken-Farben und Schriften stecken ausschließlich in diesem
    :root-Block. Wer das CI anpassen will, ändert nur hier – der Rest der
    Seite zieht automatisch nach.
-   Farben und Schrift direkt von wärmepumpen-profi.de (Mühlbauer
-   Haustechnik) ausgelesen: Navy #003366 (Header), Blau #3366ff (Topbar),
-   Grautöne #4a4e57 / #212934, Schrift "Maven Pro".
+   Farben und Schrift von wärmepumpen-profi.de (Mühlbauer Haustechnik):
+   Navy #003366 (Header), Blau #3366ff (Topbar), Grautöne #4a4e57 /
+   #212934, Überschriften in "Maven Pro". Fließtext in Inter (ruhiger,
+   besser lesbar; als Webfont, damit die Formularhöhen auf allen Geräten
+   gleich bleiben).
    ===================================================================== */
 :root{
   --bg:#ffffff;
-  --bg-soft:#f4f6f9;
-  --panel-2:#e3e8ef;
-  --line:rgba(0,51,102,.12);
-  --line-strong:rgba(0,51,102,.24);
-  --ink:#212934;
+  --bg-soft:#f4f6fa;
+  --panel-2:#e4e9f1;
+  --line:#e3e8f0;
+  --line-strong:#cfd7e3;
+  --ink:#1c2531;
   --ink-soft:#4a4e57;
-  --ink-mute:#737985;
+  --ink-mute:#6b7280;
   --brand:#3366ff;             /* Mühlbauer-Blau (Topbar der Website) */
   --brand-dark:#2452e0;        /* Hover-Zustand                       */
-  --brand-700:#336699;         /* Blau-Ton für Text auf Hell          */
+  --brand-700:#2d5bd8;         /* Blau-Ton für Text auf Hell          */
   --brand-900:#003366;         /* Mühlbauer-Navy (Header der Website) */
-  --brand-soft:#ebf0ff;        /* heller Blau-Ton für Flächen         */
-  --brand-light:#9db7ff;       /* Akzent auf dunklem Grund            */
-  --on-brand:#ffffff;          /* Textfarbe AUF Blau (Kontrast 4,7:1)  */
-  --grad:linear-gradient(125deg,#001a33 0%,#003366 52%,#3a5878 100%);
+  --brand-950:#01203f;         /* tiefes Navy für den Hero            */
+  --brand-soft:#eef2ff;        /* heller Blau-Ton für Flächen         */
+  --brand-light:#a9c0ff;       /* Akzent auf dunklem Grund            */
+  --on-brand:#ffffff;          /* Textfarbe AUF Blau                  */
   --f-display:"Maven Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-body:"Maven Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --radius:16px;
-  --shadow:0 18px 50px rgba(0,35,70,.14);
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:20px;
+  --shadow-sm:0 1px 2px rgba(16,32,64,.06),0 4px 14px rgba(16,32,64,.05);
+  --shadow:0 24px 60px -24px rgba(0,35,80,.28);
   /* Feste Mindesthöhe des Formular-Inhalts – verhindert Springen beim
      Schrittwechsel. Wird in der Mobile-Query nicht aufgehoben! */
-  --form-min:508px;
-  --form-min-mobile:508px;
+  --form-min:516px;
+  --form-min-mobile:516px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;font-feature-settings:"cv11","ss01"}
 ::selection{background:var(--brand);color:var(--on-brand)}
 button,a,label,input{-webkit-tap-highlight-color:rgba(51,102,255,.18)}
-.shell{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.15;letter-spacing:-.01em;color:var(--brand-900)}
+.shell{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.12;letter-spacing:-.02em;color:var(--brand-900)}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
+.nowrap{white-space:nowrap}
 
-/* ---------- topbar ---------- */
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:.005em;padding:15px 28px;border-radius:12px;border:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease;white-space:nowrap}
+.btn svg{width:18px;height:18px;stroke:currentColor;flex:0 0 auto}
+.btn--primary{background:var(--brand);color:var(--on-brand);box-shadow:0 10px 24px -8px rgba(51,102,255,.55)}
+.btn--primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(51,102,255,.6)}
+.btn--light{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.28)}
+.btn--light:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
+.btn--white{background:#fff;color:var(--brand-900)}
+.btn--white:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.2)}
+.btn--sm{padding:10px 20px;font-size:14.5px;border-radius:10px}
+.cta-short{display:none}
+
+/* ---------- Topbar ---------- */
 /* Navy wie der Header der Mühlbauer-Website – das Original-Logo ist weiß. */
-.topbar{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(0,51,102,.95);border-bottom:1px solid rgba(255,255,255,.14)}
-.topbar__inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(1,32,63,.86);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center}
-.brand__logo{display:none;height:42px;width:auto}
+.brand__logo{display:none;height:40px;width:auto}
 .brand__fallback{display:flex;flex-direction:column;line-height:1.02}
 .brand__name{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:.01em;color:#fff}
 .brand__sub{font-weight:700;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#c9d6e6}
-.topbar__nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:700;color:#d3deeb}
+.topbar__nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500;color:#c8d4e4}
+.topbar__nav a.navlink{transition:color .15s ease}
 .topbar__nav a.navlink:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--f-display);font-weight:800;font-size:16px;padding:14px 28px;border-radius:10px;border:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;white-space:nowrap}
-.btn svg{width:18px;height:18px;stroke:currentColor;flex:0 0 auto}
-.btn--primary{background:var(--brand);color:var(--on-brand);box-shadow:0 8px 24px rgba(51,102,255,.32)}
-.btn--primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 14px 32px rgba(51,102,255,.40)}
-.btn--ghost{background:#fff;color:var(--brand-900);border:1.5px solid var(--line-strong)}
-.btn--ghost:hover{border-color:var(--brand);color:var(--brand)}
-.btn--white{background:#fff;color:var(--brand-900)}
-.btn--white:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.18)}
-.btn--sm{padding:10px 20px;font-size:14.5px}
-.cta-short{display:none}
-@media(max-width:760px){.topbar__nav .navlink{display:none}.cta-long{display:none}.cta-short{display:inline}}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;overflow:hidden;background:var(--brand-900);padding:0}
-.hero__media{position:absolute;inset:0;background-color:#002447;background-image:var(--grad);background-size:cover;background-position:center}
-.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,51,.62) 0%,rgba(0,26,51,.42) 45%,transparent 72%)}
-/* Eigener Stacking-Kontext: sonst ueberdeckt .hero__media den Abdunkler
-   hinter dem Text (z-index:-1) und der Kontrast bricht ein. */
-.hero .shell{position:relative;z-index:1}
-.hero__inner{position:relative;display:flex;min-height:580px}
-.hero__panel{position:relative;flex:0 0 56%;max-width:660px;display:flex;flex-direction:column;justify-content:center;padding:150px 48px 56px;color:#fff}
-.hero__panel>*{text-shadow:0 1px 14px rgba(0,20,40,.5)}
-.hero__cta .btn{text-shadow:none}
-.hero__panel::before{content:"";position:absolute;inset:0 auto 0 -100vw;width:calc(100vw + 62%);background:linear-gradient(112deg,rgba(0,30,61,.97) 0%,rgba(0,51,102,.94) 50%,rgba(0,51,102,.74) 100%);z-index:-1;border-radius:0 62% 62% 0 / 0 50% 50% 0;box-shadow:0 30px 80px rgba(0,26,51,.35)}
-.hero__logo{margin-bottom:26px}
-.hero__logo img{display:none;height:64px;width:auto}
-.hero__logo .brand__fallback b{font-family:var(--f-display);font-weight:800;font-size:36px;letter-spacing:.01em;color:#fff;line-height:1}
-.hero__logo .brand__fallback span{display:block;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#d5e0ee;margin-top:5px}
-.hero__eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-light);margin-bottom:16px}
-.hero__eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(51,102,255,.35)}
-.hero h1{color:#fff;font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.08}
-.hero__sub{margin-top:14px;font-size:18px;font-weight:500;color:#e6ecf4;max-width:480px}
-.hero__cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
-.hero__reassure{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;font-weight:700;color:#d6dfeb}
-.hero__reassure span{display:inline-flex;align-items:center;gap:7px}
-.hero__reassure svg{width:16px;height:16px;stroke:var(--brand-light)}
-@media(max-width:820px){
-  .hero__inner{min-height:0}
-  .hero__panel{flex:1 1 100%;max-width:none;padding:100px 22px 46px}
-  .hero__panel::before{inset:0 -18px;width:auto;border-radius:0;background:linear-gradient(180deg,rgba(0,30,61,.80) 0%,rgba(0,40,80,.90) 100%)}
-  .hero__media::after{background:linear-gradient(180deg,rgba(0,26,51,.2),rgba(0,26,51,.55))}
-}
+.hero{position:relative;overflow:hidden;background:var(--brand-950);color:#fff;padding:148px 0 150px}
+.hero__bg{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 88% 8%,rgba(51,102,255,.34),transparent 62%),
+    radial-gradient(700px 480px at 0% 100%,rgba(51,102,255,.16),transparent 60%),
+    linear-gradient(180deg,#01203f 0%,#003366 100%)}
+.hero__bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 70% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 70% 30%,#000 20%,transparent 75%)}
+.hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:center}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 11px;border-radius:999px;border:1px solid rgba(169,192,255,.32);background:rgba(255,255,255,.05);font-size:13px;font-weight:600;letter-spacing:.02em;color:#d6e0f5;margin-bottom:24px}
+.hero__eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 0 4px rgba(62,207,142,.2)}
+.hero h1{color:#fff;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em}
+.hero__sub{margin-top:20px;font-size:18.5px;line-height:1.6;color:#c9d5e8;max-width:540px}
+.hero__sub b{color:#fff;font-weight:600}
+.hero__cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.hero__reassure{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:500;color:#b9c7dc}
+.hero__reassure span{display:inline-flex;align-items:center;gap:8px}
+.hero__reassure svg{width:16px;height:16px;stroke:#7ea0ff}
 
-/* ---------- trust band ---------- */
-.trust{background:#fff;border-bottom:1px solid var(--line)}
-.trust__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
-.trust__item{background:#fff;display:flex;align-items:center;gap:13px;padding:22px 20px}
-.trust__item svg{width:26px;height:26px;stroke:var(--brand);flex:0 0 auto}
-.trust__item b{display:block;font-family:var(--f-display);font-weight:800;font-size:15.5px;color:var(--brand-900);line-height:1.2}
-.trust__item span{font-size:13px;color:var(--ink-mute);font-weight:600}
-@media(max-width:820px){.trust__grid{grid-template-columns:1fr 1fr}}
+.hero__visual{position:relative;padding:0 0 34px 34px}
+.hero__frame{position:absolute;inset:22px -18px 12px 56px;border:1px solid rgba(169,192,255,.25);border-radius:28px}
+.hero__photo{position:relative;aspect-ratio:1.08/1;border-radius:24px;overflow:hidden;background-color:#0b2f57;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 90px -40px rgba(0,0,0,.75)}
+.hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,32,63,0) 55%,rgba(1,32,63,.55) 100%)}
+.hero__chip{position:absolute;top:26px;right:22px;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;background:rgba(1,32,63,.88);border:1px solid rgba(169,192,255,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--f-display);font-weight:700;font-size:15px;color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.hero__chip svg{width:20px;height:20px;stroke:#7ea0ff}
+.hero__pay{position:absolute;left:0;bottom:0;z-index:2;background:#fff;color:var(--ink);border-radius:18px;padding:18px 22px 17px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);min-width:250px}
+.hero__pay span{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
+.hero__pay b{display:block;font-family:var(--f-display);font-weight:800;font-size:34px;letter-spacing:-.03em;color:var(--brand-900);line-height:1.15;margin-top:4px}
+.hero__pay b em{font-style:normal;font-size:18px;font-weight:700;color:var(--ink-soft);letter-spacing:-.01em;margin-left:4px}
+.hero__pay small{display:block;font-size:13.5px;font-weight:500;color:var(--ink-soft);margin-top:2px}
 
-/* ---------- sections ---------- */
-section{padding:84px 0}
-section[id],.form-card{scroll-margin-top:80px}
-.kicker{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-700);margin-bottom:14px}
-.sec-title{font-size:clamp(27px,4vw,40px);max-width:680px}
-.sec-lead{margin-top:16px;max-width:620px;color:var(--ink-soft);font-size:17px;font-weight:500}
+/* ---------- Fakten-Leiste ---------- */
+.facts{position:relative;z-index:3;margin-top:-78px}
+.facts__card{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.fact{padding:26px 28px;display:flex;flex-direction:column;gap:4px}
+.fact+.fact{border-left:1px solid var(--line)}
+.fact b{font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--brand-900);line-height:1.1}
+.fact b small{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-left:2px}
+.fact span{font-size:14px;color:var(--ink-soft);font-weight:500;line-height:1.4}
 
-/* ---------- stelle ---------- */
-.jobs{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.job-grid{display:grid;gap:22px;margin-top:44px}
-.job-grid[data-count="1"]{grid-template-columns:minmax(0,720px);justify-content:center}
+/* ---------- Sektionen ---------- */
+section{padding:104px 0}
+section[id],.form-card{scroll-margin-top:84px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-700);margin-bottom:16px}
+.kicker::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+.sec-title{font-size:clamp(28px,3.6vw,42px);max-width:720px}
+.sec-lead{margin-top:18px;max-width:640px;color:var(--ink-soft);font-size:17.5px}
+.sec-head--center{text-align:center}
+.sec-head--center .sec-title,.sec-head--center .sec-lead{margin-left:auto;margin-right:auto}
+
+/* ---------- Stellen ---------- */
+.jobs{background:var(--bg-soft);padding-top:150px}
+.job-grid{display:grid;gap:24px;margin-top:48px}
+.job-grid[data-count="1"]{grid-template-columns:minmax(0,760px);justify-content:center}
 .job-grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .job-grid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .job-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:920px){.job-grid[data-count]{grid-template-columns:minmax(0,1fr)}}
-.job{position:relative;display:flex;flex-direction:column;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:34px 32px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.job:hover{transform:translateY(-5px);border-color:var(--brand);box-shadow:var(--shadow)}
-.job__icon{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;background:var(--brand-soft);border:1px solid var(--line-strong);margin-bottom:18px}
-.job__icon svg{width:26px;height:26px;stroke:var(--brand)}
-.job h3{font-size:22px;margin-bottom:4px}
-.job__meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 20px}
-.tag{font-size:11.5px;font-weight:800;color:var(--brand-700);background:var(--brand-soft);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+@media(max-width:940px){.job-grid[data-count]{grid-template-columns:minmax(0,1fr)}}
+.job{position:relative;display:flex;flex-direction:column;width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 34px 30px;box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.job:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.job__head{display:flex;align-items:center;gap:16px}
+.job__icon{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#003366 0%,#3366ff 100%);box-shadow:0 10px 20px -10px rgba(51,102,255,.7)}
+.job__icon svg{width:25px;height:25px;stroke:#fff}
+.job h3{font-size:23px;letter-spacing:-.02em}
+.job__teaser{font-size:14.5px;color:var(--ink-mute);margin-top:3px;line-height:1.4}
+.job__meta{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.tag{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--brand-900);background:var(--bg-soft);border:1px solid var(--line);padding:6px 12px;border-radius:999px;line-height:1.3}
 .tag--pay{color:#fff;background:var(--brand-900);border-color:var(--brand-900)}
-.job h4{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:10px}
-.job ul+h4{margin-top:2px}
-.job ul{list-style:none;display:grid;gap:9px;margin-bottom:22px;font-size:14.5px;color:var(--ink-soft);font-weight:500}
-.job ul li{display:flex;gap:9px}
-.job ul li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--brand);margin-top:8px}
-.job ul.job__must li{font-weight:700;color:var(--ink)}
-.job ul.job__must li::before{background:var(--brand-900)}
+.job__block{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.job h4{font-size:15.5px;letter-spacing:-.01em;margin-bottom:12px}
+.job__list{list-style:none;display:grid;gap:10px;font-size:15px;color:var(--ink-soft);line-height:1.5}
+.job__list li{position:relative;padding-left:30px}
+.job__list li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233366ff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.job__list--must li{color:var(--ink);font-weight:500}
+.job__list--must li::before{background:var(--brand-900) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.job__list--plus li::before{background:var(--bg-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 7v10M7 12h10'/%3E%3C/svg%3E") center/12px no-repeat;border:1px solid var(--line)}
 .job__split{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
-@media(max-width:620px){.job__split{grid-template-columns:1fr;gap:0}}
-.job__foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+@media(max-width:620px){.job__split{grid-template-columns:1fr}}
+.job__foot{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .job__foot .btn{width:100%}
+.job__note{font-size:13px;color:var(--ink-mute);font-weight:500}
 
-/* ---------- benefits ---------- */
-.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-@media(max-width:920px){.benefit-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.benefit-grid{grid-template-columns:1fr}}
-.benefit{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 22px}
-.benefit__ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);border:1px solid var(--line-strong);margin-bottom:14px}
+/* ---------- Benefits ---------- */
+.benefits{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
+.benefits__intro{position:sticky;top:110px}
+.benefits__card{margin-top:30px;border-radius:20px;padding:26px 28px;color:#fff;background:radial-gradient(420px 220px at 100% 0%,rgba(51,102,255,.45),transparent 70%),linear-gradient(160deg,#01203f,#003366);box-shadow:var(--shadow)}
+.benefits__card b{display:block;font-family:var(--f-display);font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1}
+.benefits__card span{display:block;margin-top:8px;font-size:15px;color:#c9d5e8;line-height:1.5}
+.benefits__card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.benefits__card li{font-size:13px;font-weight:600;color:#e4ebf7;padding:6px 12px;border-radius:999px;border:1px solid rgba(169,192,255,.32);background:rgba(255,255,255,.05)}
+.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.benefit{display:flex;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+.benefit:nth-child(-n+2){border-top:none;padding-top:4px}
+.benefit__ic{flex:0 0 46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--brand-soft)}
 .benefit__ic svg{width:23px;height:23px;stroke:var(--brand)}
-.benefit b{font-family:var(--f-display);font-weight:800;font-size:16.5px;display:block;margin-bottom:6px;color:var(--brand-900)}
-.benefit p{font-size:14px;color:var(--ink-soft);font-weight:500}
+.benefit b{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:-.01em;display:block;margin:1px 0 5px;color:var(--brand-900);line-height:1.3}
+.benefit p{font-size:14.5px;color:var(--ink-soft);line-height:1.55}
 
-/* ---------- process ---------- */
-.process{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;counter-reset:step}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-.step{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:28px 24px}
-.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--f-display);font-weight:800;font-size:14px;color:var(--on-brand);display:inline-flex;align-items:center;justify-content:center;background:var(--brand);border-radius:8px;padding:6px 13px;margin-bottom:16px}
-.step b{font-family:var(--f-display);font-weight:800;font-size:18px;display:block;margin-bottom:8px;color:var(--brand-900)}
-.step p{font-size:14px;color:var(--ink-soft);font-weight:500}
+/* ---------- Ablauf ---------- */
+.process{background:var(--bg-soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px;counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px 28px;box-shadow:var(--shadow-sm)}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand-900);color:#fff;font-family:var(--f-display);font-weight:800;font-size:18px;margin-bottom:20px;box-shadow:0 0 0 6px var(--brand-soft)}
+.step:not(:last-child)::after{content:"";position:absolute;top:52px;left:calc(28px + 56px);right:-28px;height:2px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 6px,transparent 6px 12px)}
+.step b{font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:-.01em;display:block;margin-bottom:8px;color:var(--brand-900)}
+.step p{font-size:15px;color:var(--ink-soft)}
 
-/* ---------- mid CTA ---------- */
-.midcta{position:relative;overflow:hidden;background:var(--brand-900)}
-.midcta::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.97}
-.midcta__in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:44px 0}
-.midcta h2{color:#fff;font-size:clamp(23px,3.4vw,32px);max-width:640px}
-.midcta p{color:#dbe4ef;font-weight:500;margin-top:6px}
+/* ---------- Mid-CTA ---------- */
+.midcta{padding:0 0 104px;background:var(--bg-soft)}
+.midcta__in{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:46px 52px;border-radius:26px;background:radial-gradient(600px 300px at 100% 0%,rgba(51,102,255,.5),transparent 70%),linear-gradient(150deg,#01203f 0%,#003366 100%);box-shadow:var(--shadow)}
+.midcta__in::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000);pointer-events:none}
+.midcta__in>*{position:relative;z-index:1}
+.midcta h2{color:#fff;font-size:clamp(24px,3vw,34px)}
+.midcta p{color:#c9d5e8;margin-top:8px;font-size:16.5px}
 
-/* ---------- form ---------- */
-.apply{position:relative;background:var(--bg-soft)}
-.apply__reassure{margin:14px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:700;color:var(--brand-700)}
-.apply__reassure span{display:inline-flex;align-items:center;gap:7px}
+/* ---------- Formular ---------- */
+.apply{position:relative;background:#fff}
+.apply__reassure{margin:18px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;font-size:14.5px;font-weight:500;color:var(--ink-soft)}
+.apply__reassure span{display:inline-flex;align-items:center;gap:8px}
 .apply__reassure svg{width:17px;height:17px;stroke:var(--brand)}
-.form-card{position:relative;max-width:660px;margin:36px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.apply__contact{max-width:660px;margin:18px auto 0;text-align:center;font-size:15px;font-weight:600;color:var(--ink-soft)}
-.apply__contact a{color:var(--brand-700);text-decoration:underline;white-space:nowrap}
-.form-card__head{padding:24px 32px 0}
+.form-card{position:relative;max-width:660px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.form-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#003366,#3366ff)}
+.apply__contact{max-width:660px;margin:20px auto 0;text-align:center;font-size:15px;color:var(--ink-soft)}
+.apply__contact a{color:var(--brand-700);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.form-card__head{padding:26px 32px 0}
 .progress{height:6px;background:var(--panel-2);border-radius:999px;overflow:hidden}
-.progress__bar{height:100%;width:14.3%;background:var(--brand);border-radius:999px;transition:width .35s ease}
-.progress__label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-mute);margin-top:10px;font-weight:700}
+.progress__bar{height:100%;width:14.3%;background:linear-gradient(90deg,#003366,#3366ff);border-radius:999px;transition:width .35s ease}
+.progress__label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-mute);margin-top:10px;font-weight:600}
 
 /* Feste Mindesthöhe: der Container ist über alle Schritte gleich hoch,
    damit beim Wechsel nichts springt. Der Weiter-Button sitzt durch
@@ -217,107 +241,166 @@ section[id],.form-card{scroll-margin-top:80px}
 .fstep{display:none;flex-direction:column;flex:1;animation:fadeUp .3s ease}
 .fstep.is-active{display:flex}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.fstep h3{font-size:21px;margin-bottom:7px}
-.fstep .hint{font-size:14.5px;font-weight:600;color:var(--ink-mute);margin-bottom:18px}
-.fstep .hint b{font-weight:800;color:var(--brand-700)}
+.fstep h3{font-size:22px;margin-bottom:6px}
+.fstep .hint{font-size:14.5px;font-weight:500;color:var(--ink-mute);margin-bottom:18px}
+.fstep .hint b{font-weight:600;color:var(--brand-700)}
 .fstep .hint b.is-optional{color:var(--ink-mute)}
 .choice-grid{display:grid;gap:10px}
-.choice{position:relative;display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;padding:14px 15px;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease;font-size:15.5px;font-weight:700;color:var(--ink);box-shadow:0 1px 3px rgba(0,35,70,.05);line-height:1.3}
-.choice:hover{border-color:var(--brand);transform:translateY(-1px)}
+.choice{position:relative;display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid var(--line-strong);border-radius:12px;padding:14px 15px;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease,box-shadow .15s ease;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.choice:hover{border-color:var(--brand);transform:translateY(-1px);box-shadow:0 6px 16px -10px rgba(51,102,255,.6)}
 .choice input{position:absolute;opacity:0;pointer-events:none}
-.choice .key{flex:0 0 28px;height:28px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:13px;background:var(--brand-900);border-radius:6px;color:#fff}
+.choice .key{flex:0 0 28px;height:28px;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;background:var(--bg-soft);border:1px solid var(--line-strong);border-radius:8px;color:var(--brand-900)}
 .choice.is-selected{border-color:var(--brand);background:var(--brand-soft)}
-.choice.is-selected .key{background:var(--brand);color:var(--on-brand)}
-.choice small{display:block;font-weight:600;font-size:12.5px;color:var(--ink-mute);margin-top:2px;line-height:1.35}
+.choice.is-selected .key{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.choice small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-mute);margin-top:2px;line-height:1.35}
 .field{margin-bottom:14px}
-.field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px;color:var(--brand-900)}
-.field input{width:100%;padding:13px 15px;font-size:16px;font-family:var(--f-body);font-weight:500;background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;color:var(--ink);outline:none;transition:border-color .15s ease,box-shadow .15s ease}
-.field input::placeholder{color:var(--ink-mute);font-weight:400}
-.field input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(51,102,255,.22)}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--brand-900)}
+.field input{width:100%;padding:13px 15px;font-size:16px;font-family:var(--f-body);font-weight:500;background:#fff;border:1.5px solid var(--line-strong);border-radius:12px;color:var(--ink);outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.field input::placeholder{color:#9aa1ad;font-weight:400}
+.field input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(51,102,255,.16)}
 .field input.is-invalid{border-color:#d84444}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.consent{font-size:12px;color:var(--ink-soft);font-weight:500;margin:8px 0 2px;line-height:1.5}
+.consent{font-size:12px;color:var(--ink-mute);margin:8px 0 2px;line-height:1.5}
 .consent a{color:var(--brand-700);text-decoration:underline}
 .fnav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:auto;padding-top:22px}
-.btn--back{background:transparent;border:none;color:var(--ink-mute);font-size:14.5px;font-weight:800;cursor:pointer;padding:12px 6px;font-family:var(--f-body)}
+.btn--back{background:transparent;border:none;color:var(--ink-mute);font-size:14.5px;font-weight:600;cursor:pointer;padding:12px 6px;font-family:var(--f-body)}
 .btn--back:hover{color:var(--brand-700)}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
-.form-error{display:none;background:rgba(216,68,68,.08);border:1px solid rgba(216,68,68,.35);color:#a62c2c;font-size:14px;font-weight:600;padding:13px 16px;border-radius:10px;margin-top:16px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.form-error{display:none;background:rgba(216,68,68,.08);border:1px solid rgba(216,68,68,.35);color:#a62c2c;font-size:14px;font-weight:500;padding:13px 16px;border-radius:10px;margin-top:16px}
 .form-error.is-visible{display:block}
 .result{display:none;flex-direction:column;align-items:center;text-align:center;padding:30px 8px;animation:fadeUp .4s ease}
 .result.is-visible{display:flex}
-.result__icon{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);border:1.5px solid var(--line-strong);margin-bottom:20px}
+.result__icon{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);margin-bottom:20px}
 .result__icon svg{width:33px;height:33px;stroke:var(--brand)}
 .result h3{font-size:24px;margin-bottom:10px}
-.result p{color:var(--ink-soft);max-width:440px;font-size:15.5px;font-weight:500}
-.result a{color:var(--brand-700);text-decoration:underline;font-weight:700}
+.result p{color:var(--ink-soft);max-width:440px;font-size:15.5px}
+.result a{color:var(--brand-700);text-decoration:underline;font-weight:600}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
 
-/* ---------- faq ---------- */
-.faq{max-width:720px;margin:44px auto 0}
-.faq details{background:#fff;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
-.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-family:var(--f-display);font-weight:800;font-size:16px;color:var(--brand-900);display:flex;justify-content:space-between;align-items:center;gap:16px}
+/* ---------- FAQ ---------- */
+.faq-sec{background:var(--bg-soft)}
+.faq{max-width:780px;margin:48px auto 0;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .2s ease,border-color .2s ease}
+.faq details[open]{box-shadow:var(--shadow-sm);border-color:var(--line-strong)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-family:var(--f-display);font-weight:700;font-size:16.5px;color:var(--brand-900);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;color:var(--brand);transition:transform .2s ease}
+.faq summary::after{content:"";flex:0 0 28px;height:28px;border-radius:50%;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233366ff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s ease}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq .faq__a{padding:0 22px 20px;font-size:14.5px;color:var(--ink-soft);font-weight:500}
+.faq .faq__a{padding:0 24px 22px;font-size:15px;color:var(--ink-soft)}
 
-/* ---------- footer ---------- */
-footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
-.footer__grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.footer__brand img{display:none;height:56px;width:auto;margin-bottom:6px}
+/* ---------- Footer ---------- */
+footer{padding:64px 0 38px;background:var(--brand-950);color:#c8d4e4}
+.footer__grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.footer__brand img{display:none;height:52px;width:auto;margin-bottom:8px}
 .footer__brand b{font-family:var(--f-display);font-weight:800;font-size:27px;letter-spacing:.01em;color:#fff}
 .footer__brand .brand__sub{color:#b6c4d6;font-size:9px;margin-top:3px}
-.footer__col p{font-size:14px;color:#a9b8cb;margin-top:12px;max-width:330px;font-weight:500}
-.footer__col b{font-family:var(--f-display);font-weight:800;font-size:15px;color:#fff}
-.footer__col ul{list-style:none;margin-top:12px;display:grid;gap:8px;font-size:14px;color:#a9b8cb;font-weight:500}
+.footer__col p{font-size:14px;color:#9fb0c7;margin-top:14px;max-width:340px}
+.footer__col b{font-family:var(--f-display);font-weight:700;font-size:15px;color:#fff}
+.footer__col ul{list-style:none;margin-top:14px;display:grid;gap:9px;font-size:14px;color:#9fb0c7}
 .footer__col a:hover{color:#fff}
-.footer__legal{margin-top:42px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8fa1b8;font-weight:500}
+.footer__legal{margin-top:46px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#8597b0}
 .footer__legal a{color:#a9b8cb}
 
-/* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.is-in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.fstep{animation:none}}
 
 /* ---------- Sticky Mobile-CTA ---------- */
 .mobile-cta{display:none}
 @media(max-width:760px){
-  .mobile-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .3s ease}
+  .mobile-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .3s ease}
   .mobile-cta.is-visible{transform:none}
   .mobile-cta .btn{width:100%;padding:16px;font-size:17px}
   body.has-mobile-cta{padding-bottom:80px}
 }
 
+/* ---------- Tablet ---------- */
+@media(max-width:1180px) and (min-width:1021px){
+  .hero__cta .btn{padding-left:18px;padding-right:18px}
+}
+@media(max-width:1020px){
+  .hero__grid{grid-template-columns:1fr;gap:48px}
+  .hero__visual{max-width:600px}
+  .hero__photo{aspect-ratio:1.45/1}
+  .benefits{grid-template-columns:1fr;gap:40px}
+  .benefits__intro{position:static}
+}
+@media(max-width:860px){
+  .facts__card{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-left:none}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr;gap:16px}
+  .step:not(:last-child)::after{display:none}
+}
+
 /* ---------- Mobile ---------- */
 @media(max-width:760px){
   .shell{padding:0 18px}
-  section{padding:52px 0}
-  .topbar__inner{height:58px}
-  .brand__logo{height:36px}
+  section{padding:64px 0}
+  .topbar__inner{height:60px}
+  .topbar__nav .navlink{display:none}
+  .cta-long{display:none}.cta-short{display:inline}
+  .brand__logo{height:34px}
   .brand__name{font-size:20px}
   .topbar .brand__sub{display:none}
-  .hero__logo img{height:54px}
-  .hero__logo .brand__fallback b{font-size:30px}
-  .hero h1{font-size:29px}
-  .hero__sub{font-size:16px}
-  .hero__cta{flex-direction:column;align-items:stretch}
-  .hero__cta .btn{width:100%;padding:15px}
-  .trust__item{padding:18px 16px;gap:11px}
-  .kicker{font-size:11.5px}
-  .sec-title{font-size:25px}
-  .sec-lead{font-size:15px}
-  .job-grid,.benefit-grid,.steps{margin-top:30px}
-  .benefit-grid,.steps{gap:16px}
-  .job{padding:26px 20px}
+  .hero{padding:96px 0 112px}
+  .hero__eyebrow{font-size:12px;margin-bottom:18px}
+  .hero h1{font-size:32px}
+  .hero__sub{font-size:16px;margin-top:14px}
+  .hero__cta{flex-direction:column;align-items:stretch;margin-top:26px}
+  .hero__cta .btn{width:100%;padding:16px}
+  .hero__reassure{gap:8px 16px;font-size:13px;margin-top:18px}
+  .hero__grid{gap:36px}
+  .hero__visual{padding:0 0 30px 0}
+  .hero__frame{display:none}
+  .hero__photo{aspect-ratio:1.45/1;border-radius:20px}
+  .hero__chip{top:14px;right:14px;padding:9px 13px;font-size:13.5px;border-radius:12px}
+  .hero__chip svg{width:17px;height:17px}
+  .hero__pay{left:14px;padding:14px 18px 13px;min-width:0;border-radius:16px}
+  .hero__pay b{font-size:27px}
+  .hero__pay b em{font-size:15px}
+  .hero__pay small{font-size:12.5px}
+  .facts{margin-top:-64px}
+  .fact{padding:18px 18px}
+  .fact b{font-size:24px}
+  .fact b small{font-size:14px}
+  .fact span{font-size:13px}
+  .jobs{padding-top:72px}
+  .kicker{font-size:12px}
+  .sec-title{font-size:27px}
+  .sec-lead{font-size:15.5px;margin-top:14px}
+  .job-grid,.steps{margin-top:32px}
+  .job{padding:24px 20px 22px}
+  .job__head{gap:14px}
+  .job__icon{flex-basis:46px;height:46px;border-radius:12px}
   .job h3{font-size:20px}
-  .midcta__in{padding:34px 0;gap:18px}
+  .job__teaser{font-size:13.5px}
+  .job__meta{margin-top:18px}
+  .tag{font-size:12.5px;padding:5px 10px}
+  .job__block{margin-top:18px;padding-top:16px}
+  .job__list{font-size:14.5px;gap:9px}
+  .benefits__card{padding:22px}
+  .benefits__card b{font-size:34px}
+  .benefit-grid{grid-template-columns:1fr}
+  .benefit{padding:18px 0}
+  .benefit:nth-child(2){border-top:1px solid var(--line);padding-top:18px}
+  .benefit:first-child{padding-top:0}
+  .benefit__ic{flex-basis:42px;height:42px;border-radius:12px}
+  .benefit b{font-size:16px}
+  .benefit p{font-size:14px}
+  .step{padding:22px 20px;display:grid;grid-template-columns:44px 1fr;gap:0 16px}
+  .step::before{grid-row:1/3;margin-bottom:0}
+  .step b{font-size:17px;margin:9px 0 4px}
+  .step p{font-size:14.5px}
+  .midcta{padding-bottom:64px}
+  .midcta__in{padding:30px 22px;border-radius:20px;gap:20px}
   .midcta .btn{width:100%}
-  .form-card{margin-top:26px}
+  .form-card{margin-top:28px;border-radius:18px}
   /* WICHTIG: min-height bleibt auch mobil gesetzt (keine Sprünge). */
   .form-card__body{min-height:var(--form-min-mobile);padding:20px 18px 26px}
-  .form-card__head{padding:20px 18px 0}
-  .fstep h3{font-size:18px;margin-bottom:5px}
+  .form-card__head{padding:22px 18px 0}
+  .fstep h3{font-size:19px;margin-bottom:5px}
   .fstep .hint{font-size:13px;margin-bottom:12px}
   .choice-grid{gap:9px}
   .choice{padding:11px 13px;font-size:14.5px;gap:11px}
@@ -327,13 +410,17 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
   .fnav{padding-top:18px}
   .fnav .btn{padding:14px 18px;font-size:15.5px;flex:1}
   .btn--back{flex:0 0 auto}
-  .footer__grid{flex-direction:column;gap:26px}
+  .faq{margin-top:32px}
+  .faq summary{padding:17px 18px;font-size:15.5px}
+  .faq .faq__a{padding:0 18px 18px;font-size:14.5px}
+  .footer__grid{flex-direction:column;gap:28px}
   .footer__legal{flex-direction:column;gap:8px}
 }
 @media(max-width:380px){
-  .hero h1{font-size:26px}
+  .hero h1{font-size:28px}
   .choice{font-size:14.5px;padding:12px 13px;gap:11px}
   .choice .key{flex:0 0 26px;height:26px}
+  .fact b{font-size:22px}
 }
 @media(hover:none){.btn--primary:hover,.job:hover,.choice:hover{transform:none}}
 </style>
@@ -366,41 +453,41 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero__media" id="heroMedia"></div>
-  <div class="shell">
-    <div class="hero__inner">
-      <div class="hero__panel">
-        <div class="hero__logo">
-          <img id="logoHero" alt="Mühlbauer – Innovative Haustechnik" />
-          <span class="brand__fallback"><b>mühlbauer</b><span>Innovative Haustechnik</span></span>
-        </div>
-        <span class="hero__eyebrow"><span class="dot"></span>Landau a. d. Isar · Wir stellen ein</span>
-        <h1 id="heroTitle">Dein neuer Job bei Mühlbauer Haustechnik</h1>
-        <p class="hero__sub" id="heroSub">Wir suchen Kundendienstmonteure und Elektriker für Heizung und Wärmepumpe – mit bis zu 24,37&nbsp;€ pro Stunde. Bewirb dich in unter 60&nbsp;Sekunden, ganz ohne Anschreiben.</p>
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="#bewerbung">Jetzt bewerben
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="#stellen" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Stellen ansehen</a>
-        </div>
-        <div class="hero__reassure">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kein Anschreiben</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lebenslauf erst später</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Antwort persönlich</span>
-        </div>
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="shell hero__grid">
+    <div class="hero__text">
+      <span class="hero__eyebrow"><span class="dot"></span>Mühlbauer Haustechnik · Landau a.&nbsp;d.&nbsp;Isar</span>
+      <h1 id="heroTitle">Kundendienstmonteur &amp; Elektriker <span class="nowrap">(m/w/d)</span></h1>
+      <p class="hero__sub" id="heroSub">Bis zu 24,37&nbsp;€ pro Stunde, eigenes Firmenfahrzeug und 30&nbsp;Tage Urlaub – bei einem Meisterbetrieb für Heizung und Wärmepumpe mit über 70&nbsp;Jahren Tradition.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#bewerbung">Jetzt in 60 Sekunden bewerben
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn--light" href="#stellen">Stellen ansehen</a>
       </div>
+      <div class="hero__reassure">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kein Anschreiben</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lebenslauf erst später</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Antwort persönlich</span>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__frame" aria-hidden="true"></div>
+      <div class="hero__photo" id="heroMedia" role="img" aria-label="Moderne Heiztechnik"></div>
+      <div class="hero__chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h3.5L23 13.5V17h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>Eigenes Firmenfahrzeug</div>
+      <div class="hero__pay"><span>Dein Stundenlohn</span><b>bis 24,37&nbsp;€<em>/Std.</em></b><small>plus Jahresprämie &amp; Tarif-Sonderzahlungen</small></div>
     </div>
   </div>
 </section>
 
-<!-- ============ TRUST BAND ============ -->
-<div class="trust">
+<!-- ============ FAKTEN ============ -->
+<div class="facts">
   <div class="shell">
-    <div class="trust__grid">
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg><div><b>Über 70 Jahre</b><span>Meisterbetrieb mit Tradition</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h3.5L23 13.5V17h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg><div><b>Eigenes Firmenfahrzeug</b><span>Bei beiden Stellen</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><div><b>30 Tage Urlaub</b><span>Pro Jahr</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S9.5 3 7 3a2.5 2.5 0 0 0 0 5"/><path d="M12 8s2.5-5 5-5a2.5 2.5 0 0 1 0 5"/></svg><div><b>Urlaubs- &amp; Weihnachtsgeld</b><span>Nach Tarifvertrag</span></div></div>
+    <div class="facts__card">
+      <div class="fact"><b>24,37<small>&nbsp;€</small></b><span>bis zu pro Stunde + Jahresprämie</span></div>
+      <div class="fact"><b>30<small>&nbsp;Tage</small></b><span>Urlaub im Jahr, dazu Urlaubs- &amp; Weihnachtsgeld</span></div>
+      <div class="fact"><b>38,5<small>&nbsp;Std.</small></b><span>pro Woche – Vollzeit, unbefristet</span></div>
+      <div class="fact"><b>70<small>+&nbsp;Jahre</small></b><span>Meisterbetrieb in Landau a.&nbsp;d.&nbsp;Isar</span></div>
     </div>
   </div>
 </div>
@@ -408,10 +495,11 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
 <!-- ============ STELLEN ============ -->
 <section class="jobs" id="stellen">
   <div class="shell">
-    <span class="kicker">Offene Stellen</span>
-    <h2 class="sec-title">Zwei Stellen. Ein Team.<br />Welche passt zu dir?</h2>
-    <p class="sec-lead">Der Elektriker arbeitet eng mit dem Kundendienst zusammen – und kann sich bei uns zum Kundendienstmonteur weiterbilden. Die Vorteile gelten für beide Stellen, du findest sie direkt darunter.</p>
-
+    <div class="sec-head">
+      <span class="kicker">Offene Stellen</span>
+      <h2 class="sec-title">Zwei Stellen. Ein Team. Welche passt zu dir?</h2>
+      <p class="sec-lead">Kundendienst und Elektro arbeiten bei uns Hand in Hand – als Elektriker kannst du dich zum Kundendienstmonteur weiterbilden.</p>
+    </div>
     <!-- wird aus der JOBS-Config am Seitenende erzeugt -->
     <div class="job-grid" id="jobGrid"></div>
   </div>
@@ -419,20 +507,26 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
 
 <!-- ============ BENEFITS ============ -->
 <section id="benefits">
-  <div class="shell">
-    <span class="kicker">Warum Mühlbauer</span>
-    <h2 class="sec-title">Ein Meisterbetrieb mit Tradition – und kurzem Draht zum Chef.</h2>
-    <p class="sec-lead">Seit über 70 Jahren steht Mühlbauer in Landau für Heizung, Klima, Lüftung und Sanitär. Bei uns arbeitest du in einem Team aus Heizungsbauern, Badinstallateuren und Elektrikern – und bist keine Nummer, sondern Teil eines familiären Betriebs.</p>
+  <div class="shell benefits">
+    <div class="benefits__intro">
+      <span class="kicker">Warum Mühlbauer</span>
+      <h2 class="sec-title">Ein Meisterbetrieb mit Tradition – und kurzem Draht zum Chef.</h2>
+      <p class="sec-lead">Bei uns arbeitest du in einem Team aus Heizungsbauern, Badinstallateuren und Elektrikern – und bist keine Nummer, sondern Teil eines familiären Betriebs.</p>
+      <div class="benefits__card">
+        <b>Seit über 70 Jahren</b>
+        <span>in Landau a.&nbsp;d.&nbsp;Isar – Planung, Installation und Kundendienst aus einer Hand.</span>
+        <ul><li>Heizung</li><li>Wärmepumpe</li><li>Klima &amp; Lüftung</li><li>Sanitär</li><li>Pool</li></ul>
+      </div>
+    </div>
     <div class="benefit-grid">
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h3.5L23 13.5V17h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></div><b>Eigenes Firmenfahrzeug</b><p>Du bekommst dein eigenes Firmenfahrzeug – voll ausgestattet für deine Einsätze bei der Kundschaft.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><b>Starke Vergütung + Jahresprämie</b><p>22,25&nbsp;€ bis 24,37&nbsp;€ pro Stunde – je nach Qualifikation und Einstufung. Dazu kommt eine Jahresprämie.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S9.5 3 7 3a2.5 2.5 0 0 0 0 5"/><path d="M12 8s2.5-5 5-5a2.5 2.5 0 0 1 0 5"/></svg></div><b>Urlaubs- &amp; Weihnachtsgeld</b><p>Beides nach Tarifvertrag – feste Größen, mit denen du planen kannst.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div><b>30 Tage Urlaub</b><p>Genug Zeit zum Abschalten – bei einer 38,5-Stunden-Woche in Vollzeit.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><b>Unbefristeter Arbeitsvertrag</b><p>Ein sicherer Arbeitsplatz in einem Handwerk, das gebraucht wird: Heizung, Wärmepumpe und Haustechnik.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><b>Überwiegend regionale Einsätze</b><p>Deine Baustellen und Kundentermine liegen überwiegend in der Region rund um Landau a.&nbsp;d.&nbsp;Isar.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><b>Fort- &amp; Weiterbildung</b><p>Wir bilden dich weiter – etwa vom Elektriker zum Kundendienstmonteur oder in neuen Techniken wie der Wärmepumpe.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Familiäre Atmosphäre</b><p>Kurze Wege und direkter Kontakt zum Chef – Entscheidungen fallen bei uns schnell und persönlich.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><b>Wertschätzende Strukturen</b><p>Gute Arbeit wird bei uns gesehen und anerkannt – im Team und von der Geschäftsführung.</p></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h3.5L23 13.5V17h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></div><div><b>Eigenes Firmenfahrzeug</b><p>Voll ausgestattet für deine Einsätze bei der Kundschaft.</p></div></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><div><b>Starke Vergütung</b><p>22,25&nbsp;€ bis 24,37&nbsp;€ pro Stunde je nach Einstufung – plus Jahresprämie.</p></div></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S9.5 3 7 3a2.5 2.5 0 0 0 0 5"/><path d="M12 8s2.5-5 5-5a2.5 2.5 0 0 1 0 5"/></svg></div><div><b>Urlaubs- &amp; Weihnachtsgeld</b><p>Beides nach Tarifvertrag – feste Größen, mit denen du planen kannst.</p></div></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div><div><b>30 Tage Urlaub</b><p>Genug Zeit zum Abschalten – bei einer 38,5-Stunden-Woche.</p></div></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Unbefristet</b><p>Ein sicherer Arbeitsplatz in einem Handwerk, das gebraucht wird.</p></div></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Regionale Einsätze</b><p>Deine Termine liegen überwiegend rund um Landau a.&nbsp;d.&nbsp;Isar.</p></div></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><b>Fort- &amp; Weiterbildung</b><p>Zum Beispiel vom Elektriker zum Kundendienstmonteur oder in der Wärmepumpe.</p></div></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>Familiär &amp; wertschätzend</b><p>Kurze Wege, direkter Kontakt zum Chef – gute Arbeit wird gesehen.</p></div></div>
     </div>
   </div>
 </section>
@@ -440,12 +534,14 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
 <!-- ============ ABLAUF ============ -->
 <section class="process" id="ablauf">
   <div class="shell">
-    <span class="kicker">So läuft's ab</span>
-    <h2 class="sec-title">In drei Schritten zu Mühlbauer.</h2>
+    <div class="sec-head sec-head--center">
+      <span class="kicker">So läuft's ab</span>
+      <h2 class="sec-title">In drei Schritten zu deinem neuen Job.</h2>
+    </div>
     <div class="steps">
-      <div class="step reveal"><b>Kurz bewerben</b><p>Stelle wählen, fünf kurze Fragen beantworten, Kontaktdaten hinterlassen – fertig. Kein Anschreiben, keine Datei-Uploads.</p></div>
-      <div class="step reveal"><b>Wir melden uns persönlich</b><p>Du bekommst schnell eine Rückmeldung, und wir klären erste Fragen kurz und unkompliziert am Telefon.</p></div>
-      <div class="step reveal"><b>Kennenlernen in Landau</b><p>Du lernst Betrieb, Team und Chef kennen – und wenn's passt, machen wir dir ein Angebot.</p></div>
+      <div class="step reveal"><b>Kurz bewerben</b><p>Stelle wählen, fünf kurze Fragen beantworten, Kontaktdaten hinterlassen – fertig. Ohne Anschreiben und Datei-Upload.</p></div>
+      <div class="step reveal"><b>Wir melden uns persönlich</b><p>Du bekommst schnell eine Rückmeldung – erste Fragen klären wir kurz am Telefon.</p></div>
+      <div class="step reveal"><b>Kennenlernen in Landau</b><p>Du lernst Betrieb, Team und Chef kennen – und wenn's passt, bekommst du ein Angebot.</p></div>
     </div>
   </div>
 </section>
@@ -456,9 +552,9 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
     <div class="midcta__in">
       <div>
         <h2>Bereit für deinen nächsten Schritt?</h2>
-        <p>Nur ein paar Klicks bis zu deiner Bewerbung – in unter 60 Sekunden.</p>
+        <p>Ein paar Klicks bis zu deiner Bewerbung – in unter 60 Sekunden.</p>
       </div>
-      <a class="btn btn--primary" href="#bewerbung">Jetzt bewerben
+      <a class="btn btn--white" href="#bewerbung">Jetzt bewerben
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
@@ -466,11 +562,11 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
 </div>
 
 <!-- ============ BEWERBUNG ============ -->
-<section class="apply" id="bewerbung" style="border-top:1px solid var(--line)">
+<section class="apply" id="bewerbung">
   <div class="shell">
-    <div style="text-align:center">
+    <div class="sec-head sec-head--center">
       <span class="kicker">Bewerbung</span>
-      <h2 class="sec-title" style="margin:0 auto">Jetzt in unter 60 Sekunden bewerben</h2>
+      <h2 class="sec-title">Jetzt in unter 60 Sekunden bewerben</h2>
       <div class="apply__reassure">
         <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kein Anschreiben</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kein Datei-Upload</span>
@@ -588,11 +684,11 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq">
+<section id="faq" class="faq-sec">
   <div class="shell">
-    <div style="text-align:center">
+    <div class="sec-head sec-head--center">
       <span class="kicker">Häufige Fragen</span>
-      <h2 class="sec-title" style="margin:0 auto">Kurz &amp; knapp beantwortet</h2>
+      <h2 class="sec-title">Kurz &amp; knapp beantwortet</h2>
     </div>
     <div class="faq">
       <details><summary>Brauche ich einen Lebenslauf?</summary><div class="faq__a">Für die Bewerbung hier nicht – die Stelle, fünf kurze Fragen und deine Kontaktdaten reichen. Einen Datei-Upload gibt es bewusst nicht. Deinen Lebenslauf brauchen wir erst nach dem ersten Telefonat, dann kannst du ihn ganz einfach per E-Mail nachreichen.</div></details>
@@ -812,18 +908,18 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
   }
   var LOGOS = ["bilder/Muehlbauer_Logo_376x116.png","bilder/logo-weiss.png","bilder/logo.png"];
   loadLogo(document.getElementById("logoHeader"), LOGOS);
-  loadLogo(document.getElementById("logoHero"),   LOGOS);
   loadLogo(document.getElementById("logoFooter"), LOGOS);
 
   /* ---------- Hero-Foto ----------
-     Je Stelle ein eigenes Bild; ohne Deeplink das allgemeine. Fehlt eine
-     Datei, bleibt der CI-Farbverlauf stehen – nie ein kaputtes Bild.
-     Retina/große Bildschirme bekommen die doppelt aufgelöste WebP-Datei
-     (KI-hochgerechnet aus den Website-Fotos), sonst das normale JPG. */
+     Bildkarte rechts im Hero: je Stelle ein eigenes Motiv, ohne Deeplink das
+     allgemeine. Fehlt eine Datei, bleibt die Navy-Fläche stehen – nie ein
+     kaputtes Bild. Retina/große Bildschirme bekommen die doppelt aufgelöste
+     WebP-Datei (KI-hochgerechnet aus den Website-Fotos), sonst das JPG.
+     pos = Bildausschnitt (background-position). */
   var HERO_IMG = {
-    "":                    { sd:"bilder/hero.jpg",            hd:"bilder/hero@2x.webp" },            /* Monteur mit Koffer */
-    "kundendienstmonteur": { sd:"bilder/hero.jpg",            hd:"bilder/hero@2x.webp" },            /* dto. – unterwegs zum Kunden */
-    "elektriker":          { sd:"bilder/hero-elektriker.jpg", hd:"bilder/hero-elektriker@2x.webp" }  /* Wärmepumpe (Anschluss) */
+    "":                    { sd:"bilder/karte-waermepumpe.jpg", hd:"bilder/karte-waermepumpe@2x.webp", pos:"50% 50%" },   /* Wärmepumpe */
+    "kundendienstmonteur": { sd:"bilder/karte-gasheizung.jpg",  hd:"bilder/karte-gasheizung@2x.webp",  pos:"100% 60%" },  /* Gastherme – Wartung & Störungsdienst */
+    "elektriker":          { sd:"bilder/karte-waermepumpe.jpg", hd:"bilder/karte-waermepumpe@2x.webp", pos:"50% 50%" }    /* Wärmepumpe – Elektroanschluss */
   };
   var HERO_HD = (window.devicePixelRatio || 1) > 1.3 || window.innerWidth > 1500;
   /* Jeder Aufruf bekommt eine Nummer; nur der LETZTE darf das Bild setzen.
@@ -836,15 +932,15 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
     var cands = [];
     [HERO_IMG[key || ""], HERO_IMG[""]].forEach(function(e){
       if (!e) return;
-      if (HERO_HD) cands.push(e.hd);
-      cands.push(e.sd);
+      if (HERO_HD) cands.push({ url:e.hd, pos:e.pos });
+      cands.push({ url:e.sd, pos:e.pos });
     });
     (function tryNext(i){
       if (i >= cands.length) return;
       var probe = new Image();
-      probe.onload  = function(){ if (my === heroReq) media.style.backgroundImage = "url('" + cands[i] + "')"; };
+      probe.onload  = function(){ if (my === heroReq){ media.style.backgroundImage = "url('" + cands[i].url + "')"; media.style.backgroundPosition = cands[i].pos; } };
       probe.onerror = function(){ tryNext(i+1); };
-      probe.src = cands[i];
+      probe.src = cands[i].url;
     })(0);
   }
 
@@ -853,18 +949,24 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
     var grid = document.getElementById("jobGrid");
     var splitClass = JOBS.length === 1 ? " job__split" : "";
     grid.setAttribute("data-count", JOBS.length);
+    var PFEIL = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+    function liste(titel, items, mod){
+      return '<div class="job__block"><h4>'+titel+'</h4><ul class="job__list'+(mod?' job__list--'+mod:'')+splitClass+'">'
+        + items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("") + '</ul></div>';
+    }
     grid.innerHTML = JOBS.map(function(j){
       return '<article class="job reveal" data-job="'+j.key+'">'
-        + '<div class="job__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+j.icon+'</svg></div>'
-        + '<h3>'+esc(j.title)+'</h3>'
+        + '<div class="job__head"><div class="job__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+j.icon+'</svg></div>'
+        + '<div><h3>'+esc(j.title)+'</h3><p class="job__teaser">'+esc(j.teaser)+'</p></div></div>'
         + '<div class="job__meta">'+(j.lohn ? '<span class="tag tag--pay">'+esc(j.lohn)+'</span>' : '')+j.tags.map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("")+'</div>'
-        + '<h4>Deine Aufgaben</h4><ul class="'+splitClass.trim()+'">'+j.aufgaben.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
-        + '<h4>Das setzen wir voraus</h4><ul class="job__must">'+voraussetzungen(j).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
-        + '<h4>Das bringst du mit</h4><ul>'+j.profil.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
+        + liste("Deine Aufgaben", j.aufgaben, "")
+        + liste("Das setzen wir voraus", voraussetzungen(j), "must")
+        + liste("Das bringst du mit", j.profil, "plus")
         /* Nur wenn eine Stelle eigene Vorteile hat – die gemeinsamen stehen
            einmal in der Benefits-Sektion, nicht doppelt in jeder Karte. */
-        + (j.bieten && j.bieten.length ? '<h4>Das bieten wir dir</h4><ul>'+j.bieten.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>' : '')
-        + '<div class="job__foot"><button class="btn btn--primary" data-apply="'+j.key+'">Jetzt bewerben</button></div>'
+        + (j.bieten && j.bieten.length ? liste("Das bieten wir dir", j.bieten, "") : '')
+        + '<div class="job__foot"><button class="btn btn--primary" data-apply="'+j.key+'">Als '+esc(j.kurz)+' bewerben '+PFEIL+'</button>'
+        + '<span class="job__note">Dauert unter 60 Sekunden · ohne Lebenslauf</span></div>'
         + '</article>';
     }).join("");
   })();

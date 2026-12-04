@@ -4,13 +4,29 @@ Recruiting-Landingpage der **Josef Mühlbauer GmbH**, Landau a. d. Isar.
 Ausgeschriebene Stellen: **Kundendienstmonteur (m/w/d)** und **Elektriker (m/w/d)**
 – und ausschließlich diese beiden.
 
-Aufbau 1:1 wie die ALWA-Karriereseite (Hero → Trust-Band → Stellen → Benefits →
-Ablauf → Mid-CTA → Bewerbung → FAQ → Footer), im CI von Mühlbauer Haustechnik.
+Aufbau: Hero → Kennzahlen-Karte → Stellen → Benefits → Ablauf → Mid-CTA →
+Bewerbung → FAQ → Footer, im CI von Mühlbauer Haustechnik.
+
+## Design
+
+- **Hero:** tiefes Navy mit dezentem Raster und Lichtverlauf, links Titel,
+  Lohn-Aussage und zwei CTAs, rechts eine Bildkarte mit Lohn-Kärtchen
+  („bis 24,37 €/Std.") und Chip „Eigenes Firmenfahrzeug".
+- **Kennzahlen-Karte** ragt aus dem Hero heraus: 24,37 € · 30 Tage ·
+  38,5 Std. · 70+ Jahre (auf dem Handy 2 × 2).
+- **Stellenkarten** mit Icon, Lohn-Tag, drei klar getrennten Blöcken
+  (Aufgaben / Das setzen wir voraus / Das bringst du mit) und eigenem
+  Bewerben-Button je Stelle.
+- **Benefits** als ruhiges Raster mit Line-Icons, daneben die Firmen-Karte
+  „Seit über 70 Jahren"; **Ablauf** in drei nummerierten Schritten.
+- Schriften: **Maven Pro** (Überschriften, Schrift der Firmenwebsite) und
+  **Inter** (Fließtext, Formular) – beide als Webfont, damit die
+  Formularhöhen auf allen Geräten gleich sind.
 
 ## Inhalt
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt nötig)
-- `bilder/` – Logo und Hero-Fotos (siehe `bilder/HIER-BILDER-ABLEGEN.txt`)
+- `bilder/` – Logo und Fotos für die Hero-Bildkarte (siehe `bilder/HIER-BILDER-ABLEGEN.txt`)
 - `.nojekyll` – sorgt dafür, dass GitHub Pages die Dateien 1:1 ausliefert
 
 ## Live schalten (GitHub Pages)
@@ -26,10 +42,11 @@ Farben und Schriften stecken **ausschließlich** im `:root`-Block ganz oben in
 ```css
 --brand:#3366ff;      /* Mühlbauer-Blau (Topbar der Website) – Buttons   */
 --brand-dark:#2452e0; /* Hover-Zustand                                   */
---brand-700:#336699;  /* Blau-Ton für Text auf Hell                      */
 --brand-900:#003366;  /* Mühlbauer-Navy (Header der Website)             */
---ink:#212934; --ink-soft:#4a4e57;  /* Grautöne der Website             */
---f-display / --f-body: "Maven Pro"  /* Schrift der Website              */
+--brand-950:#01203f;  /* tiefes Navy für den Hero                        */
+--ink:#1c2531; --ink-soft:#4a4e57;  /* Grautöne                         */
+--f-display:"Maven Pro"  /* Überschriften – Schrift der Website          */
+--f-body:"Inter"         /* Fließtext und Formular                       */
 ```
 
 Alles direkt von **wärmepumpen-profi.de** (Mühlbauer Haustechnik) ausgelesen:
@@ -38,9 +55,9 @@ Theme-CSS. Das Rot der Website (`#cc0033`) ist bewusst nicht verwendet –
 Vorgabe war ein blau-graues Design.
 
 Logo: `bilder/Muehlbauer_Logo_376x116.png` – das Original von der Website,
-unverändert (weiß, transparent). Deshalb sind Topbar und Footer navy wie auf
-der Firmenwebsite. Es ist die größte Variante, die online liegt; ein SVG
-oder ein größeres PNG vom Kunden wäre im Hero noch schärfer.
+unverändert (weiß, transparent). Deshalb sind Topbar, Hero und Footer navy wie
+auf der Firmenwebsite. Es ist die größte Variante, die online liegt; ein SVG
+oder ein größeres PNG vom Kunden wäre noch schärfer.
 
 ## Stellen pflegen
 
@@ -82,18 +99,19 @@ unverändert in `bilder/website/`, daneben die Zuschnitte für die Seite:
 
 | Datei | Quelle | verwendet für |
 |-------|--------|---------------|
-| `hero.jpg` (1450 × 800) / `hero@2x.webp` (2900 × 1600) | `website/aquise_1106-1.jpg`, **gespiegelt** (Monteur rechts, Verlauf links unter der Textfläche) | Hero allgemein + `?stelle=kundendienstmonteur` |
-| `hero-elektriker.jpg` (1536 × 572) / `hero-elektriker@2x.webp` (3072 × 1144) | `website/home_header_0404-2.jpg` (Wärmepumpe, Hero der Website) | Hero `?stelle=elektriker` |
-| – | `website/Kontakt_Pop_Up.jpg` (derselbe Monteur ohne Verlauf) | Reserve für Creatives |
-| `Muehlbauer_Logo_376x116.png` | Original-Logo | Topbar, Hero, Footer |
+| `karte-waermepumpe.jpg` (800 × 572) / `karte-waermepumpe@2x.webp` (1600 × 1144) | `website/home_header_0404-2.jpg` (Wärmepumpe, Hero der Website), Ausschnitt um das Gerät | Hero-Bildkarte allgemein + `?stelle=elektriker` |
+| `karte-gasheizung.jpg` (825 × 553) / `karte-gasheizung@2x.webp` (1100 × 738) | `website/oelheizungen_quer.jpg` (Wandgerät), Bildvermerk unten abgeschnitten | Hero-Bildkarte `?stelle=kundendienstmonteur` |
+| – | `website/aquise_1106-1.jpg`, `website/Kontakt_Pop_Up.jpg` (Monteur) | Reserve |
+| `Muehlbauer_Logo_376x116.png` | Original-Logo | Topbar, Footer |
 
-Die Website-Originale sind niedrig aufgelöst (max. 2000 × 800, der Fotoanteil
-des Monteur-Bilds nur ca. 850 px breit) und wirkten auf Retina-Bildschirmen
-weich. Deshalb gibt es je Hero eine **doppelt aufgelöste `@2x.webp`**: mit dem
+Die Website-Originale sind niedrig aufgelöst (max. 2000 × 800, das
+Heizungsfoto nur 550 × 400) und wirkten auf Retina-Bildschirmen weich. Deshalb
+gibt es je Bild eine **doppelt aufgelöste `@2x.webp`**: mit dem
 Super-Resolution-Netz EDSR (×2, OpenCV `dnn_superres`) hochgerechnet, leicht
-nachgeschärft, als WebP gespeichert (~230 bzw. ~115 KB). Die Seite lädt sie bei
+nachgeschärft, als WebP gespeichert (~105 bzw. ~20 KB). Die Seite lädt sie bei
 `devicePixelRatio > 1,3` oder Fensterbreite > 1500 px, sonst das normale JPG;
-klappt die WebP nicht, fällt sie automatisch auf das JPG zurück.
+klappt die WebP nicht, fällt sie automatisch auf das JPG zurück. Zuordnung und
+Bildausschnitt (`pos`) stehen in `index.html` unter `HERO_IMG`.
 
 Die übrigen Website-Fotos sind nur 550 px breit oder haben die farbigen
 Overlays der Website fest eingebrannt – für einen Hero ungeeignet.
@@ -153,21 +171,22 @@ E-Mail nachreichen).
 Beim Schrittwechsel passiert ausschließlich ein Klassenwechsel. Es gibt
 **kein** `window.scrollTo`, **kein** `scrollIntoView`, **kein** `focus()`,
 keinen Reload und keinen Hash-Sprung. Der Formularcontainer hat eine feste
-Mindesthöhe (`--form-min` / `--form-min-mobile`: 508 px), die auch in der
+Mindesthöhe (`--form-min` / `--form-min-mobile`: 516 px), die auch in der
 Mobile-Query gesetzt bleibt.
 
 Nachgemessen im Browser (Chromium, Touch-Emulation, Tippen per Koordinate
-ohne automatisches Scrollen), beide Stellen, mit und ohne Deeplink:
+ohne automatisches Scrollen), beide Stellen, mit und ohne Deeplink, mit den
+echten Webfonts (Maven Pro + Inter):
 
 | Viewport | scrollY über alle Schritte | Höhe Fragenschritte | Weiter-Button | höchster Schritt (natürlich) |
 |----------|----------------------------|---------------------|---------------|------------------------------|
-| 360 × 640 | konstant | 508 px | fix | 501 px |
-| 375 × 667 | konstant | 508 px | fix | 501 px |
-| 390 × 844 (iPhone 13) | konstant | 508 px | fix | 501 px |
-| 414 × 896 | konstant | 508 px | fix | 483 px |
-| Pixel 7 | konstant | 508 px | fix | – |
+| 360 × 640 | konstant | 516 px | fix | 508 px |
+| 375 × 667 | konstant | 516 px | fix | 508 px |
+| 390 × 844 (iPhone 13) | konstant | 516 px | fix | 508 px |
+| 414 × 896 | konstant | 516 px | fix | 508 px |
+| Desktop 1400 × 900 | konstant | 516 px | fix | 515 px |
 
-Formularkarte inkl. Fortschritt + Topbar: 626 px – ein Schritt passt damit
+Formularkarte inkl. Fortschritt + Topbar: 635 px – ein Schritt passt damit
 auch auf einem 360 × 640-Display ohne Scrollen ins Bild.
 
 ## Lead Table
