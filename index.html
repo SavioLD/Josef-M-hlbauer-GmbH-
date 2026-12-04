@@ -98,7 +98,7 @@ img{max-width:100%;display:block}
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;background:var(--brand-900);padding:0}
 .hero__media{position:absolute;inset:0;background-color:#002447;background-image:var(--grad);background-size:cover;background-position:center}
-.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,51,.4),transparent 60%)}
+.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,51,.62) 0%,rgba(0,26,51,.42) 45%,transparent 72%)}
 /* Eigener Stacking-Kontext: sonst ueberdeckt .hero__media den Abdunkler
    hinter dem Text (z-index:-1) und der Kontrast bricht ein. */
 .hero .shell{position:relative;z-index:1}
@@ -106,7 +106,7 @@ img{max-width:100%;display:block}
 .hero__panel{position:relative;flex:0 0 56%;max-width:660px;display:flex;flex-direction:column;justify-content:center;padding:150px 48px 56px;color:#fff}
 .hero__panel>*{text-shadow:0 1px 14px rgba(0,20,40,.5)}
 .hero__cta .btn{text-shadow:none}
-.hero__panel::before{content:"";position:absolute;inset:0 auto 0 -100vw;width:calc(100vw + 62%);background:linear-gradient(112deg,rgba(0,30,61,.97) 0%,rgba(0,51,102,.93) 46%,rgba(0,51,102,.55) 100%);z-index:-1;border-radius:0 62% 62% 0 / 0 50% 50% 0;box-shadow:0 30px 80px rgba(0,26,51,.35)}
+.hero__panel::before{content:"";position:absolute;inset:0 auto 0 -100vw;width:calc(100vw + 62%);background:linear-gradient(112deg,rgba(0,30,61,.97) 0%,rgba(0,51,102,.94) 50%,rgba(0,51,102,.74) 100%);z-index:-1;border-radius:0 62% 62% 0 / 0 50% 50% 0;box-shadow:0 30px 80px rgba(0,26,51,.35)}
 .hero__logo{margin-bottom:26px}
 .hero__logo img{display:none;height:64px;width:auto}
 .hero__logo .brand__fallback b{font-family:var(--f-display);font-weight:800;font-size:36px;letter-spacing:.01em;color:#fff;line-height:1}
@@ -376,7 +376,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
         </div>
         <span class="hero__eyebrow"><span class="dot"></span>Landau a. d. Isar · Wir stellen ein</span>
         <h1 id="heroTitle">Dein neuer Job bei Mühlbauer Haustechnik</h1>
-        <p class="hero__sub" id="heroSub">Kundendienstmonteur oder Elektriker: eigenes Firmenfahrzeug, 30&nbsp;Tage Urlaub und Urlaubs- und Weihnachtsgeld nach Tarif. Bewirb dich in unter 60&nbsp;Sekunden – ganz ohne Anschreiben.</p>
+        <p class="hero__sub" id="heroSub">Wir suchen Kundendienstmonteure und Elektriker für Heizung und Wärmepumpe – mit bis zu 24,37&nbsp;€ pro Stunde. Bewirb dich in unter 60&nbsp;Sekunden, ganz ohne Anschreiben.</p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#bewerbung">Jetzt bewerben
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -399,8 +399,8 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
     <div class="trust__grid">
       <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg><div><b>Über 70 Jahre</b><span>Meisterbetrieb mit Tradition</span></div></div>
       <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h3.5L23 13.5V17h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg><div><b>Eigenes Firmenfahrzeug</b><span>Bei beiden Stellen</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><div><b>30 Tage Urlaub</b><span>Plus Urlaubsgeld nach Tarif</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg><div><b>Unbefristet</b><span>Sichere Festanstellung</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><div><b>30 Tage Urlaub</b><span>Pro Jahr</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S9.5 3 7 3a2.5 2.5 0 0 0 0 5"/><path d="M12 8s2.5-5 5-5a2.5 2.5 0 0 1 0 5"/></svg><div><b>Urlaubs- &amp; Weihnachtsgeld</b><span>Nach Tarifvertrag</span></div></div>
     </div>
   </div>
 </div>
@@ -410,7 +410,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
   <div class="shell">
     <span class="kicker">Offene Stellen</span>
     <h2 class="sec-title">Zwei Stellen. Ein Team.<br />Welche passt zu dir?</h2>
-    <p class="sec-lead">Beide Stellen in Vollzeit mit 38,5&nbsp;Stunden pro Woche und unbefristet – mit überwiegend regionalen Einsätzen rund um Landau a.&nbsp;d.&nbsp;Isar.</p>
+    <p class="sec-lead">Der Elektriker arbeitet eng mit dem Kundendienst zusammen – und kann sich bei uns zum Kundendienstmonteur weiterbilden. Die Vorteile gelten für beide Stellen, du findest sie direkt darunter.</p>
 
     <!-- wird aus der JOBS-Config am Seitenende erzeugt -->
     <div class="job-grid" id="jobGrid"></div>
@@ -669,7 +669,9 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
     elektriker:   '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>'
   };
 
-  /* Gemeinsame Benefits beider Stellen (laut Stellenprofil identisch). */
+  /* Gemeinsame Benefits beider Stellen (laut Stellenprofil identisch).
+     Sichtbar einmal in der Benefits-Sektion; hier nur für die Structured
+     Data. Eigene Vorteile einer einzelnen Stelle -> "bieten" am JOBS-Eintrag. */
   var BIETEN = [
     "Eigenes Firmenfahrzeug",
     "22,25 € bis 24,37 € pro Stunde plus Jahresprämie",
@@ -688,7 +690,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
       hook:"Wartung, Störungsdienst und Brennermontage bei Privatkunden rund um Landau – mit eigenem Firmenfahrzeug und Jahresprämie.",
       aliase:["kundendienstmonteur","kundendienst","kd-monteur","kdmonteur","kundendiensttechniker","servicetechniker","servicemonteur"],
       webhook:"https://api-v2.lead-table.com/api/webhook/generic/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0YWJsZUlEIjoiNmIxMmEzNmY4ZmI5OGMzYjI4Mzg1ZjMzIiwiY3VzdG9tZXJJRCI6IjZiMTI3NzVjYTc2ZjcwYjIyYzkxNzc3ZSIsImFnZW5jeUlEIjoiNjliZDc3NzVlNGQxN2IzOGVkNjUzZDE2IiwidHlwIjoid2ViaG9vayIsImlhdCI6MTc5NjM4MzU5OX0.aSx88XalAnjzEwo2HYKNGB7mkmLi7fRj4cOUPesIoAs",
-      tags:["Vollzeit","38,5 Std./Woche","Unbefristet","Landau a. d. Isar"],
+      tags:["Vollzeit · 38,5 Std.","Unbefristet"],
       lohn:"22,25 – 24,37 €/Std.",
       aufgaben:[
         "Wartung von Öl- und Gasheizungen sowie Wärmepumpen",
@@ -705,7 +707,6 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
         "Als Anlagenmechaniker bringst du idealerweise Elektrokenntnisse mit",
         "Erfahrung im Heizungs-Kundendienst ist ein Plus, aber kein Muss"
       ],
-      bieten:BIETEN,
       quali:[
         { t:"Elektroinstallateur / Elektroniker", s:"Gesellenbrief, z. B. Energie- und Gebäudetechnik", v:"Gesellenbrief als Elektroinstallateur / Elektroniker", ok:true },
         { t:"Anlagenmechaniker SHK", s:"Gesellenbrief – auch Heizungsbauer, Gas-/Wasserinstallateur", v:"Gesellenbrief als Anlagenmechaniker SHK (bzw. Heizungsbauer / Gas- und Wasserinstallateur)", ok:true },
@@ -729,20 +730,18 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
       hook:"Elektroanschluss von Heizungen und Wärmepumpen, Zählerschranktausch – und dein Weg zum Kundendienstmonteur.",
       aliase:["elektriker","elektrikerin","elektroinstallateur","elektroniker","elektro"],
       webhook:"https://api-v2.lead-table.com/api/webhook/generic/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0YWJsZUlEIjoiNmIxMmEzYjlhNzZmNzBiMjJjZTM1MjZjIiwiY3VzdG9tZXJJRCI6IjZiMTI3NzVjYTc2ZjcwYjIyYzkxNzc3ZSIsImFnZW5jeUlEIjoiNjliZDc3NzVlNGQxN2IzOGVkNjUzZDE2IiwidHlwIjoid2ViaG9vayIsImlhdCI6MTc5NjM4MzY3M30.iryIxC46pwwqK2v0Bu2ldM-llwGkzkI5JUp7jVu0Yeg",
-      tags:["Vollzeit","38,5 Std./Woche","Unbefristet","Landau a. d. Isar"],
+      tags:["Vollzeit · 38,5 Std.","Unbefristet"],
       lohn:"22,25 – 24,37 €/Std.",
       aufgaben:[
         "Elektroanschluss von Heizungsanlagen und Wärmepumpen",
         "Austausch von Zählerschränken",
-        "Mit Einarbeitung und Schulung: Aufgaben im Heizungs-Kundendienst",
-        "Perspektive: Weiterbildung zum Kundendienstmonteur"
+        "Nach Einarbeitung und Schulung: Wartung und Störungsdienst im Heizungs-Kundendienst"
       ],
       ausbildung:"Abgeschlossene Ausbildung mit Gesellenbrief als Elektroinstallateur bzw. Elektroniker für Energie- und Gebäudetechnik",
       profil:[
         "Du gehst offen auf Menschen zu und arbeitest gern bei der Kundschaft vor Ort",
         "Du hast Lust, dich zum Kundendienstmonteur weiterzubilden"
       ],
-      bieten:BIETEN,
       quali:[
         { t:"Elektroinstallateur / Elektroniker", s:"Gesellenbrief, Energie- und Gebäudetechnik", v:"Gesellenbrief als Elektroinstallateur / Elektroniker für Energie- und Gebäudetechnik", ok:true },
         { t:"Andere abgeschlossene Ausbildung", v:"Andere abgeschlossene Ausbildung", ok:false },
@@ -820,17 +819,22 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
      Je Stelle ein eigenes Bild; ohne Deeplink das allgemeine. Fehlt eine
      Datei, bleibt der CI-Farbverlauf stehen – nie ein kaputtes Bild. */
   var HERO_IMG = {
-    "":                    "bilder/hero.jpg",
-    "kundendienstmonteur": "bilder/hero-kundendienstmonteur.jpg",
-    "elektriker":          "bilder/hero-elektriker.jpg"
+    "":                    "bilder/hero.jpg",            /* Monteur mit Koffer */
+    "kundendienstmonteur": "bilder/hero.jpg",            /* dto. – unterwegs zum Kunden */
+    "elektriker":          "bilder/hero-elektriker.jpg"  /* Wärmepumpe (Anschluss) */
   };
+  /* Jeder Aufruf bekommt eine Nummer; nur der LETZTE darf das Bild setzen.
+     Sonst gewinnt, wer zuerst fertig lädt – und beim Deeplink kann das
+     allgemeine Bild das stellenspezifische überschreiben. */
+  var heroReq = 0, heroKey = null;
   function setHeroBild(key){
     var media = document.getElementById("heroMedia");
+    var my = ++heroReq; heroKey = key || "";
     var cands = [HERO_IMG[key || ""], HERO_IMG[""]].filter(Boolean);
     (function tryNext(i){
       if (i >= cands.length) return;
       var probe = new Image();
-      probe.onload  = function(){ media.style.backgroundImage = "url('" + cands[i] + "')"; };
+      probe.onload  = function(){ if (my === heroReq) media.style.backgroundImage = "url('" + cands[i] + "')"; };
       probe.onerror = function(){ tryNext(i+1); };
       probe.src = cands[i];
     })(0);
@@ -849,7 +853,9 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
         + '<h4>Deine Aufgaben</h4><ul class="'+splitClass.trim()+'">'+j.aufgaben.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
         + '<h4>Das setzen wir voraus</h4><ul class="job__must">'+voraussetzungen(j).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
         + '<h4>Das bringst du mit</h4><ul>'+j.profil.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
-        + '<h4>Das bieten wir dir</h4><ul>'+j.bieten.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
+        /* Nur wenn eine Stelle eigene Vorteile hat – die gemeinsamen stehen
+           einmal in der Benefits-Sektion, nicht doppelt in jeder Karte. */
+        + (j.bieten && j.bieten.length ? '<h4>Das bieten wir dir</h4><ul>'+j.bieten.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>' : '')
         + '<div class="job__foot"><button class="btn btn--primary" data-apply="'+j.key+'">Jetzt bewerben</button></div>'
         + '</article>';
     }).join("");
@@ -868,7 +874,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
         jobLocation:{"@type":"Place",address:{"@type":"PostalAddress",streetAddress:"Pfarrer-Huber-Straße 36",addressLocality:"Landau a. d. Isar",postalCode:"94405",addressRegion:"BY",addressCountry:"DE"}},
         baseSalary:{"@type":"MonetaryAmount",currency:"EUR",value:{"@type":"QuantitativeValue",minValue:22.25,maxValue:24.37,unitText:"HOUR"}},
         qualifications:voraussetzungen(j).join(". ")+".",
-        jobBenefits:j.bieten.join(", "),
+        jobBenefits:(j.bieten || BIETEN).join(", "),
         directApply:true
       };
     });
@@ -1165,7 +1171,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dce8}
   function showScreenout(){ lockForm(); successEl.classList.remove("is-visible"); screenoutEl.classList.add("is-visible"); label.textContent="Danke"; }
 
   if (JOBS.length === 1) setJobFragen(JOBS[0]);
-  setHeroBild("");
+  if (heroKey === null) setHeroBild("");   /* nur ohne Deeplink das allgemeine Bild */
   render();
 })();
 </script>

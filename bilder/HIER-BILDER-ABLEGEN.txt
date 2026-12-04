@@ -2,14 +2,14 @@ Hier das Bildmaterial ablegen.
 
 Bereits vorhanden:
 - Muehlbauer_Logo_376x116.png  – Original-Logo (weiß) von wärmepumpen-profi.de, unverändert
+- website/                     – Original-Fotos von wärmepumpen-profi.de, unverändert
+- hero.jpg                     – Zuschnitt (gespiegelt) aus website/aquise_1106-1.jpg
+- hero-elektriker.jpg          – aus website/home_header_0404-2.jpg (Wärmepumpe)
 
-Die Karriereseite lädt automatisch (falls vorhanden):
-- hero.jpg                        – allgemeines Hero-Bild (ohne ?stelle=…)
-- hero-kundendienstmonteur.jpg    – bei ?stelle=kundendienstmonteur
-- hero-elektriker.jpg             – bei ?stelle=elektriker
+Die Karriereseite lädt automatisch:
+- hero.jpg                     – allgemein + ?stelle=kundendienstmonteur
+- hero-elektriker.jpg          – bei ?stelle=elektriker
+(Zuordnung in index.html unter HERO_IMG)
 
-Querformat, mind. ~1600 px breit, Motiv eher rechts (links liegt die Textfläche).
-Fehlt ein Bild, bleibt der blaue CI-Farbverlauf stehen – nie ein kaputtes Bild.
-
-Originalfotos dürfen beliebige Dateinamen haben – die web-optimierten
-Zuschnitte (hero*.jpg) werden daraus erstellt.
+Eigene Fotos vom Kunden (Team, Fahrzeuge, Baustelle) einfach hier ablegen –
+beliebige Dateinamen. Querformat, mind. ~1600 px breit.

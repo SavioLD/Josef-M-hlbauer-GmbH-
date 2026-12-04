@@ -54,6 +54,11 @@ Seitenende). Sie speist gleichzeitig:
 - die JobPosting-Structured-Data (inkl. Stundenlohn)
 - die Lead-Table-Kachel (`webhook`)
 
+Die Benefits sind bei beiden Stellen identisch und stehen deshalb **einmal**
+in der Sektion „Warum Mühlbauer" – nicht noch einmal in jeder Stellenkarte.
+Bekommt eine Stelle eigene Vorteile, `bieten:[…]` am `JOBS`-Eintrag setzen;
+dann erscheint der Block „Das bieten wir dir" nur in dieser Karte.
+
 ```js
 { key:"kundendienstmonteur", title:"Kundendienstmonteur (m/w/d)", …
   ausbildung:"…",      // K.-o.-Kriterium im Block „Das setzen wir voraus"
@@ -69,6 +74,24 @@ verlangt also nichts anderes als das Formular.
 Inhalte 1:1 aus den Stellenprofilen des Kunden (Angebot AG0163, Seiten 3–4):
 Aufgaben, Qualifikation, 22,25–24,37 €/Std., 38,5 Std./Woche und die
 Benefits (bei beiden Stellen identisch).
+
+## Bildmaterial
+
+Fotos von der Mühlbauer-Website (wärmepumpen-profi.de). Die Originale liegen
+unverändert in `bilder/website/`, daneben die Zuschnitte für die Seite:
+
+| Datei | Quelle | verwendet für |
+|-------|--------|---------------|
+| `hero.jpg` (1450 × 800) | `website/aquise_1106-1.jpg`, **gespiegelt** (Monteur rechts, Verlauf links unter der Textfläche) | Hero allgemein + `?stelle=kundendienstmonteur` |
+| `hero-elektriker.jpg` (1536 × 572) | `website/home_header_0404-2.jpg` (Wärmepumpe, Hero der Website) | Hero `?stelle=elektriker` |
+| – | `website/Kontakt_Pop_Up.jpg` (derselbe Monteur ohne Verlauf) | Reserve für Creatives |
+| `Muehlbauer_Logo_376x116.png` | Original-Logo | Topbar, Hero, Footer |
+
+Die übrigen Website-Fotos sind nur 550 px breit oder haben die farbigen
+Overlays der Website fest eingebrannt – für einen Hero ungeeignet.
+Nutzungsrechte: Die Fotos stammen von der Kunden-Website; einige
+Produktfotos dort tragen Hersteller-/Stock-Vermerke. Für Werbeanzeigen
+die Rechte kurz mit dem Kunden klären.
 
 ## Stellen-Deeplinks für die Anzeige
 
